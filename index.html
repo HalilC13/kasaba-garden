@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasaba Garden | Mersin Yenişehir Bahçe Kafe & Restoran</title>
+    <meta name="description" content="Mersin Yenişehir Menteş'te doğayla iç içe kahvaltı, sıcak & soğuk kahveler, dünya mutfağı, doğum günü, sanat etkinlikleri ve sıra geceleri: Kasaba Garden.">
+
+    <!-- Google Fonts: Playfair Display (Zarif Başlıklar) & Plus Jakarta Sans (Okunaklı Metinler) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN (Yüklenmezse dahili SVG yedeği devreye girer) -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- Tailwind Özel Renk Paleti ve Tipografi Ayarları -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF9F6',
+                        ivoryDark: '#F2EFE9',
+                        botanic: '#2E5A44',
+                        sage: '#4A7C59',
+                        terracotta: '#C87D55',
+                        charcoal: '#1E2421',
+                        mutedText: '#5C6661'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 10px 35px -10px rgba(30, 36, 33, 0.08)',
+                        card: '0 6px 24px -6px rgba(46, 90, 68, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Yumuşak giriş animasyonları */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-up {
+            animation: fadeUp 0.4s ease-out forwards;
+        }
+        /* Özel ince kaydırma çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C9D3CD;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A7C59;
+        }
+        /* Canlı yüksek puanlı yorumlar kayan şerit (Marquee) animasyonu */
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 36s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-botanic selection:text-white overflow-x-hidden">
+
+    <!-- 1. ÜST GEZİNTİ ÇUBUĞU (NAVBAR) -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-ivory/90 backdrop-blur-md border-b border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marka Logosu -->
+                <a href="#anasayfa" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-botanic text-ivory flex items-center justify-center shadow-sm group-hover:bg-sage transition-colors">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-charcoal block leading-none">Kasaba Garden</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-sage font-semibold">Yenişehir • Mersin</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü Linkleri -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal/85">
+                    <a href="#hikayemiz" class="hover:text-botanic transition-colors">Bahçemiz</a>
+                    <a href="#menu" class="hover:text-botanic transition-colors">Menü</a>
+                    <a href="#etkinlikler" class="hover:text-botanic transition-colors">Etkinliklerimiz</a>
+                    <a href="#yorumlar" class="hover:text-botanic transition-colors">Yorumlar</a>
+                    <a href="#iletisim" class="hover:text-botanic transition-colors">Konum & WhatsApp</a>
+                </nav>
+
+                <!-- Sağ Aksiyon Butonları -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal()" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-sm transition-all active:scale-95">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">WhatsApp'tan İletişime Geç</span>
+                        <span class="sm:hidden">İletişime Geç</span>
+                    </button>
+
+                    <!-- Mobil Menü Açma Butonu -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-ivoryDark text-charcoal hover:bg-stone-200 transition-colors" aria-label="Menüyü Aç">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-stone-200/80 px-4 py-4 space-y-2 shadow-soft">
+            <a href="#hikayemiz" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-charcoal hover:bg-ivoryDark">Bahçemiz</a>
+            <a href="#menu" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-charcoal hover:bg-ivoryDark">Menü</a>
+            <a href="#etkinlikler" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-charcoal hover:bg-ivoryDark">Etkinliklerimiz</a>
+            <a href="#yorumlar" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-charcoal hover:bg-ivoryDark">Yorumlar</a>
+            <a href="#iletisim" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-charcoal hover:bg-ivoryDark">Konum & WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO (KARŞILAMA) BÖLÜMÜ -->
+    <section id="anasayfa" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Dekoratif Yumuşak Arka Plan Işıkları -->
+        <div class="absolute top-16 -right-24 w-96 h-96 bg-sage/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-terracotta/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Sol Metin Alanı -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-botanic/10 text-botanic text-xs font-semibold tracking-wide">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Menteş'in Yeşil Vahası • Yenişehir, Mersin</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.12]">
+                        Şehrin Kalbinde, <span class="text-botanic italic">Doğayla İç İçe</span> Keyifli Anlar.
+                    </h1>
+
+                    <p class="text-mutedText text-base sm:text-lg leading-relaxed max-w-xl">
+                        Geniş ve ferah bahçemizde serpme kahvaltıdan özenle hazırlanan sıcak & soğuk kahvelere, doğum günü kutlamalarından sanat atölyelerine ve geleneksel sıra gecelerine kadar her anınıza eşlik ediyoruz.
+                    </p>
+
+                    <!-- Hızlı Aksiyon Butonları -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#menu" class="inline-flex items-center justify-center gap-2 bg-botanic hover:bg-sage text-white font-semibold px-7 py-4 rounded-2xl shadow-soft transition-all active:scale-95">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                            <span>Menüyü İncele</span>
+                        </a>
+                        <button onclick="openModal()" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-ivoryDark text-charcoal border border-stone-200 font-semibold px-7 py-4 rounded-2xl shadow-sm transition-all active:scale-95">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-[#1EBE5D]"></i>
+                            <span>WhatsApp'tan İletişime Geç</span>
+                        </button>
+                    </div>
+
+                    <!-- Mini Güven Göstergeleri -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 max-w-md">
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-botanic">09:00</p>
+                            <p class="text-xs text-mutedText mt-0.5">Her Gün Açılış</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-botanic">Bahçe</p>
+                            <p class="text-xs text-mutedText mt-0.5">Açık & Kapalı Alan</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-botanic">Etkinlik</p>
+                            <p class="text-xs text-mutedText mt-0.5">Özel Gün & Atölye</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Görsel Kompozisyonu -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-soft border border-stone-200/60 aspect-[4/3] bg-ivoryDark">
+                        <img
+                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80"
+                            alt="Kasaba Garden ferah bahçe kafe atmosferi"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/1200x900/2E5A44/FAF9F6?text=Kasaba+Garden+Bahce';"
+                        >
+                        <!-- Görsel Üzeri Bilgi Kartı -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-ivory/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-stone-200/80 flex items-center gap-3.5 max-w-xs">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                <i data-lucide="coffee" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-charcoal">Her Gün 09:00 - 00:30</p>
+                                <p class="text-[11px] text-mutedText">Menteş, Nevit Kodallı Cd. Yenişehir</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5. CANLI YÜKSEK PUANLI YORUMLAR ŞERİDİ (DİREKT GOOGLE YORUMLARINA BAĞLI) -->
+    <section id="one-cikan-yorumlar" class="py-12 lg:py-16 bg-ivory border-t border-stone-200/60 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Misafirlerimiz Neler Söylüyor?</h2>
+            </div>
+            <a href="https://search.google.com/local/writereview?placeid=ChIJK425l3P1JxURqVRhPlLVrlw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-botanic hover:text-sage transition-colors self-start sm:self-auto">
+                <span>Google'da Puan Ver & Yorum Yap</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <!-- Yatay Kayan Canlı Yorum Şeridi -->
+        <div class="relative w-full overflow-hidden py-2">
+            <!-- Kenar Yumuşatma Gölgeleri -->
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-ivory to-transparent z-10"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-ivory to-transparent z-10"></div>
+
+            <!-- JavaScript ile Dinamik Doldurulan Kayan Şerit -->
+            <div id="featured-reviews-track" class="marquee-track gap-5 px-4"></div>
+        </div>
+    </section>
+
+    <!-- 3. BAHÇEMİZ & KONSEPTİMİZ (HİKAYEMİZ) -->
+    <section id="hikayemiz" class="py-16 lg:py-24 bg-ivoryDark/60 border-y border-stone-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Atmosferimiz</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Neden Kasaba Garden?</h2>
+                <p class="text-mutedText text-sm sm:text-base mt-3 leading-relaxed">
+                    Göz yormayan doğal dokular, ferah oturma düzeni ve samimi misafirperverliğimizle günün her saatinde nefes alabileceğiniz bir buluşma noktası sunuyoruz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Kart 1 -->
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-stone-200/60 hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-botanic/10 text-botanic flex items-center justify-center mb-5">
+                        <i data-lucide="trees" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal">Ferah Bahçe Konsepti</h3>
+                    <p class="text-mutedText text-sm mt-2.5 leading-relaxed">
+                        Yeşillikler içinde, Mersin'in sıcak havasında bile keyifle vakit geçirebileceğiniz gölgelikli açık bahçe ve klimalı modern iç mekan.
+                    </p>
+                </div>
+
+                <!-- Kart 2 -->
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-stone-200/60 hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-5">
+                        <i data-lucide="chef-hat" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal">Taze & Özenli Mutfak</h3>
+                    <p class="text-mutedText text-sm mt-2.5 leading-relaxed">
+                        Zengin kahvaltı sofralarından taze demlenen sıcak & soğuk kahvelere, günlük el yapımı tatlılardan doyurucu ana yemeklere kadar geniş seçki.
+                    </p>
+                </div>
+
+                <!-- Kart 3 -->
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-stone-200/60 hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-sage/15 text-sage flex items-center justify-center mb-5">
+                        <i data-lucide="party-popper" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal">Yaşayan Etkinlik Alanı</h3>
+                    <p class="text-mutedText text-sm mt-2.5 leading-relaxed">
+                        Doğum günü kutlamaları, yaratıcı sanat atölyeleri ve unutulmaz sıra geceleriyle sadece bir kafe değil, canlı bir sosyal buluşma alanı.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ŞEFFAF DİJİTAL MENÜ BÖLÜMÜ -->
+    <section id="menu" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Lezzet Seçkimiz</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Mevsimsel & Taze Menümüz</h2>
+                    <p class="text-mutedText text-sm sm:text-base mt-2 max-w-xl">
+                        Ürünlerimiz mevsimsel tazeliğe göre özenle hazırlanmaktadır. Güncel fiyat listemize masalarımızdaki QR menüden veya ekibimizden ulaşabilirsiniz.
+                    </p>
+                </div>
+
+                <!-- QR / Güncel Liste Bilgilendirme Rozeti -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-ivoryDark border border-stone-200/80 text-xs font-medium text-charcoal self-start md:self-auto">
+                    <i data-lucide="qr-code" class="w-4 h-4 text-botanic shrink-0"></i>
+                    <span>Güncel fiyatlar için <strong>Masa QR Menü</strong> geçerlidir</span>
+                </div>
+            </div>
+
+            <!-- Kategori Filtre Sekmeleri -->
+            <div id="menu-tabs" class="flex flex-wrap gap-2.5 mb-10">
+                <button onclick="filterMenu('all')" data-category="all" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-botanic text-white shadow-sm">
+                    Tümü
+                </button>
+                <button onclick="filterMenu('kahvalti')" data-category="kahvalti" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal border border-stone-200 hover:border-botanic">
+                    Kahvaltı & Başlangıç
+                </button>
+                <button onclick="filterMenu('anayemek')" data-category="anayemek" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal border border-stone-200 hover:border-botanic">
+                    Ana Yemekler
+                </button>
+                <button onclick="filterMenu('kahve')" data-category="kahve" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal border border-stone-200 hover:border-botanic">
+                    Sıcak & Soğuk Kahveler
+                </button>
+                <button onclick="filterMenu('tatli')" data-category="tatli" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal border border-stone-200 hover:border-botanic">
+                    Tatlılar
+                </button>
+            </div>
+
+            <!-- Menü Kartları Izgarası (JavaScript ile doldurulur) -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 5. ETKİNLİKLERİMİZ BÖLÜMÜ -->
+    <section id="etkinlikler" class="py-16 lg:py-24 bg-botanic text-ivory relative overflow-hidden">
+        <!-- Hafif Dekoratif Desen -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-terracotta/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta bg-ivory/10 px-3.5 py-1.5 rounded-full inline-block">
+                    Kasaba Garden'da Yaşam
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-4">Etkinliklerimiz & Organizasyonlar</h2>
+                <p class="text-ivory/80 text-sm sm:text-base mt-3 leading-relaxed">
+                    Daha önce ev sahipliği yaptığımız unutulmaz buluşmalardan ilham alın; kendi özel gününüzü veya grup etkinliğinizi bahçemizde birlikte planlayalım.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                <!-- Etkinlik 1: Doğum Günü -->
+                <article class="bg-ivory text-charcoal rounded-3xl overflow-hidden shadow-xl flex flex-col">
+                    <div class="relative h-56 bg-ivoryDark">
+                        <img
+                            src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80"
+                            alt="Kasaba Garden Doğum Günü Kutlamaları"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/C87D55/FAF9F6?text=Dogum+Gunu+Kutlamalari';"
+                        >
+                        <span class="absolute top-4 left-4 bg-ivory/95 backdrop-blur-sm text-botanic text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Özel Kutlama
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Doğum Günü & Özel Günler</h3>
+                            <p class="text-mutedText text-sm mt-2.5 leading-relaxed">
+                                Bahçemizin size özel ayrılan köşesinde, konsept süslemeler, özenli ikramlar ve sevdiklerinizle samimi bir kutlama atmosferi.
+                            </p>
+                        </div>
+                        <button onclick="openModal('Doğum Günü Kutlaması Organizasyonu hakkında bilgi ve masa rezervasyonu')" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-botanic hover:bg-sage text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Doğum Günü Planla</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Etkinlik 2: Sanat & Atölye -->
+                <article class="bg-ivory text-charcoal rounded-3xl overflow-hidden shadow-xl flex flex-col">
+                    <div class="relative h-56 bg-ivoryDark">
+                        <img
+                            src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80"
+                            alt="Kasaba Garden Sanat ve Workshop Etkinlikleri"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/4A7C59/FAF9F6?text=Sanat+ve+Atolye';"
+                        >
+                        <span class="absolute top-4 left-4 bg-ivory/95 backdrop-blur-sm text-botanic text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Kültür & Sanat
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Sanat & Atölye Buluşmaları</h3>
+                            <p class="text-mutedText text-sm mt-2.5 leading-relaxed">
+                                Resim, seramik, mum yapımı ve kahve eşliğinde yaratıcı workshop etkinliklerimizle hem üretin hem de keyifli sosyalleşin.
+                            </p>
+                        </div>
+                        <button onclick="openModal('Sanat & Atölye Etkinliği katılımı veya grup organizasyonu')" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-botanic hover:bg-sage text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Atölye Bilgisi Al</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Etkinlik 3: Sıra Geceleri -->
+                <article class="bg-ivory text-charcoal rounded-3xl overflow-hidden shadow-xl flex flex-col">
+                    <div class="relative h-56 bg-ivoryDark">
+                        <img
+                            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80"
+                            alt="Kasaba Garden Geleneksel Sıra Geceleri"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/2E5A44/FAF9F6?text=Sira+Geceleri';"
+                        >
+                        <span class="absolute top-4 left-4 bg-ivory/95 backdrop-blur-sm text-terracotta text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Canlı Müzik & Kültür
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Geleneksel Sıra Geceleri</h3>
+                            <p class="text-mutedText text-sm mt-2.5 leading-relaxed">
+                                Türküler, yöresel ikramlar ve sıcak sohbetlerle dolu geleneksel sıra gecesi akşamlarımızda unutulmaz bir kültür şöleni.
+                            </p>
+                        </div>
+                        <button onclick="openModal('Geleneksel Sıra Gecesi programı ve masa rezervasyonu')" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-botanic hover:bg-sage text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Sıra Gecesi Yeri Ayırt</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. GOOGLE YORUMLARI & PUANLAMA BÖLÜMÜ -->
+    <section id="yorumlar" class="py-16 lg:py-24 bg-ivoryDark/50 border-b border-stone-200/60 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Üst Başlık ve Google Özet Kartı -->
+            <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-soft border border-stone-200/70 mb-12">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                    <!-- Sol: Google Puanı ve Açıklama -->
+                    <div class="space-y-3 max-w-xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ivoryDark border border-stone-200/80 text-xs font-semibold text-charcoal">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                                <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                                <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+                                <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                            </svg>
+                            <span>Google Doğrulanmış Değerlendirmeler</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Yorumlar & Google Puanımız</h2>
+                        <p class="text-mutedText text-sm sm:text-base leading-relaxed">
+                            Misafirlerimizin görüşleri bizim için çok değerli. Mekanımızı ziyaret ettiyseniz tek tıkla Google üzerinden puan verip deneyiminizi paylaşabilirsiniz.
+                        </p>
+                    </div>
+
+                    <!-- Sağ: Google Puan Özeti & Aksiyon Butonları -->
+                    <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center gap-5 shrink-0">
+                        <div class="flex items-center gap-4 bg-ivory px-5 py-4 rounded-2xl border border-stone-200/80">
+                            <div>
+                                <span class="font-serif text-4xl font-bold text-charcoal leading-none">4.3</span>
+                                <span class="text-xs text-mutedText block mt-1">/ 5.0 Google Puanı</span>
+                            </div>
+                            <div class="h-10 w-px bg-stone-200"></div>
+                            <div>
+                                <div class="flex items-center gap-0.5 text-amber-500">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="text-xs text-mutedText mt-1"><strong class="text-charcoal">990+</strong> Google yorumu</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2.5 w-full sm:w-auto">
+                            <a href="https://search.google.com/local/writereview?placeid=ChIJK425l3P1JxURqVRhPlLVrlw" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 bg-botanic hover:bg-sage text-white text-sm font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-all active:scale-95">
+                                <i data-lucide="star" class="w-4 h-4 fill-current text-amber-300"></i>
+                                <span>Google'da Yorum Yap</span>
+                            </a>
+                            <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJK425l3P1JxURqVRhPlLVrlw" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ivoryDark text-charcoal border border-stone-200 text-xs font-semibold px-5 py-2.5 rounded-xl transition-colors">
+                                <span>Tüm Google Yorumlarını Gör</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yatay Kayan Google Yorum Kartları (Görseldeki Akıcı Tasarım) -->
+        <div class="relative w-full overflow-hidden py-2">
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#F6F4EF] to-transparent z-10"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#F6F4EF] to-transparent z-10"></div>
+
+            <div id="bottom-reviews-track" class="marquee-track gap-5 px-4"></div>
+        </div>
+    </section>
+
+    <!-- 7. KONUM & DİREKT WHATSAPP REZERVASYON BÖLÜMÜ -->
+    <section id="iletisim" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                
+                <!-- Sol: Konum ve Çalışma Saatleri Kartı -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Bizi Ziyaret Edin</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Konum & İletişim</h2>
+                        <p class="text-mutedText text-sm sm:text-base mt-2 leading-relaxed">
+                            Mersin Yenişehir Menteş'te kolay ulaşılabilir konumumuz ve ferah bahçemizle haftanın her günü sizi bekliyoruz.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-stone-200/70 space-y-5">
+                        <!-- Adres -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-botanic/10 text-botanic flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-charcoal">Adresimiz</h3>
+                                <p class="text-sm text-mutedText mt-1 leading-relaxed">
+                                    Menteş, Nevit Kodallı Cd. Arena Plus Apt No: 92A-92B, 33150 Yenişehir / Mersin
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Çalışma Saatleri -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-charcoal">Çalışma Saatlerimiz</h3>
+                                <p class="text-sm text-mutedText mt-1">Pazartesi - Pazar: 09:00 – 00:30</p>
+                            </div>
+                        </div>
+
+                        <!-- Hızlı Aksiyonlar -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJK425l3P1JxURqVRhPlLVrlw" target="_blank" rel="noopener noreferrer" 
+                               class="flex-1 inline-flex items-center justify-center gap-2 bg-botanic hover:bg-sage text-white text-sm font-semibold px-5 py-3.5 rounded-2xl transition-colors">
+                                <i data-lucide="navigation" class="w-4 h-4"></i>
+                                <span>Yol Tarifi Al</span>
+                            </a>
+                            <a id="direct-wa-contact-btn" href="https://wa.me/905000000000?text=Merhaba%20Kasaba%20Garden%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"
+                               class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold px-5 py-3.5 rounded-2xl transition-colors shadow-sm">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>WhatsApp İletişim</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: WhatsApp Hızlı Rezervasyon Kartı -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-stone-200/70">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1EBE5D] bg-[#25D366]/10 px-3 py-1 rounded-full mb-2">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    <span>Direkt WhatsApp Hattı</span>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-charcoal">WhatsApp'tan İletişime Geçin</h3>
+                                <p class="text-mutedText text-sm mt-1">Bilgilerinizi seçin, tek tıkla işletme yöneticisine WhatsApp mesajı gönderin.</p>
+                            </div>
+                            <div class="hidden sm:flex w-12 h-12 rounded-2xl bg-[#25D366]/15 text-[#1EBE5D] items-center justify-center">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <!-- Sayfa İçi WhatsApp Rezervasyon Formu -->
+                        <form id="inline-reservation-form" class="space-y-5" onsubmit="handleWhatsAppReservation(event, 'inline')">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <!-- Kişi Sayısı -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Kişi Sayısı</label>
+                                    <select name="guests" required class="w-full px-4 py-3 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic focus:ring-2 focus:ring-botanic/20">
+                                        <option value="2 Kişi">2 Kişi</option>
+                                        <option value="3 Kişi">3 Kişi</option>
+                                        <option value="4 Kişi" selected>4 Kişi</option>
+                                        <option value="5-6 Kişi">5 - 6 Kişi</option>
+                                        <option value="7+ Kişi (Grup)">7+ Kişi (Grup)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Tarih -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Tarih</label>
+                                    <input type="date" name="date" required class="reservation-date w-full px-4 py-3 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic focus:ring-2 focus:ring-botanic/20">
+                                </div>
+
+                                <!-- Zaman Dilimi -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Zaman Dilimi</label>
+                                    <select name="timeSlot" required class="w-full px-4 py-3 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic focus:ring-2 focus:ring-botanic/20">
+                                        <option value="Sabah Kahvaltısı (09:00 - 12:30)">Sabah Kahvaltısı (09:00 - 12:30)</option>
+                                        <option value="Öğle Yemeği & Kahve (13:00 - 17:30)">Öğle Yemeği & Kahve (13:00 - 17:30)</option>
+                                        <option value="Akşam Yemeği (18:30 - 21:30)" selected>Akşam Yemeği (18:30 - 21:30)</option>
+                                        <option value="Gece Kahve & Tatlı (21:30 - 00:30)">Gece Kahve & Tatlı (21:30 - 00:30)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Ad Soyad -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Adınız Soyadınız</label>
+                                    <input type="text" name="fullName" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic focus:ring-2 focus:ring-botanic/20">
+                                </div>
+
+                                <!-- Masa / Alan Tercihi -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Alan Tercihi</label>
+                                    <select name="area" class="w-full px-4 py-3 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic focus:ring-2 focus:ring-botanic/20">
+                                        <option value="Açık Bahçe Bölümü">Açık Bahçe Bölümü</option>
+                                        <option value="Kapalı İç Mekan">Kapalı İç Mekan</option>
+                                        <option value="Fark Etmez">Fark Etmez</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Özel Not -->
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Özel Notunuz / Etkinlik (İsteğe Bağlı)</label>
+                                <input type="text" name="note" placeholder="Örn: Doğum günü kutlaması, çocuk sandalyesi, sıra gecesi..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic focus:ring-2 focus:ring-botanic/20">
+                            </div>
+
+                            <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold py-4 rounded-2xl shadow-soft transition-all duration-300 flex items-center justify-center gap-2.5 active:scale-[0.99]">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                <span>WhatsApp ile Rezervasyon Bildirimi Gönder</span>
+                            </button>
+                            <p class="text-[11px] text-center text-mutedText">
+                                Butona tıkladığınızda bilgileriniz otomatik düzenlenerek işletmenin WhatsApp sohbet ekranına aktarılır.
+                            </p>
+                        </form>
+
+                        <!-- Sayfa İçi Yönlendirme Bilgi Ekranı -->
+                        <div id="inline-success" class="hidden text-center py-8 space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-[#25D366]/15 text-[#1EBE5D] flex items-center justify-center mx-auto">
+                                <i data-lucide="message-circle" class="w-9 h-9"></i>
+                            </div>
+                            <h4 class="font-serif text-2xl font-bold text-charcoal">WhatsApp Mesajınız Hazırlandı!</h4>
+                            <p id="inline-success-detail" class="text-sm text-mutedText max-w-md mx-auto leading-relaxed"></p>
+                            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                                <a id="inline-wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    <span>WhatsApp Penceresini Tekrar Aç</span>
+                                </a>
+                                <button onclick="resetForm('inline')" class="inline-flex items-center gap-2 text-sm font-semibold text-botanic hover:underline px-4 py-2">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                    <span>Bilgileri Düzenle</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. ALT BİLGİ (FOOTER) -->
+    <footer class="bg-charcoal text-ivory/80 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-botanic text-ivory flex items-center justify-center">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-white block leading-none">Kasaba Garden</span>
+                        <span class="text-xs text-ivory/60">Menteş, Yenişehir / Mersin</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#hikayemiz" class="hover:text-white transition-colors">Bahçemiz</a>
+                    <a href="#menu" class="hover:text-white transition-colors">Menü</a>
+                    <a href="#etkinlikler" class="hover:text-white transition-colors">Etkinliklerimiz</a>
+                    <a href="#yorumlar" class="hover:text-white transition-colors">Yorumlar</a>
+                    <a href="#iletisim" class="hover:text-white transition-colors">İletişim</a>
+                </div>
+
+                <p class="text-xs text-ivory/50">
+                    © <span id="current-year"></span> Kasaba Garden. Tüm hakları saklıdır.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 9. WHATSAPP REZERVASYON POP-UP MODALI -->
+    <div id="reservation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative fade-up max-h-[92vh] overflow-y-auto">
+            
+            <!-- Kapat Butonu -->
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-ivoryDark hover:bg-stone-200 text-charcoal flex items-center justify-center transition-colors" aria-label="Pencereyi Kapat">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-6">
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1EBE5D] bg-[#25D366]/10 px-2.5 py-1 rounded-full mb-1.5">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>Direkt WhatsApp Bildirimi</span>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal mt-1">WhatsApp'tan İletişime Geçin</h3>
+                <p class="text-mutedText text-xs sm:text-sm mt-1">Bilgilerinizi doldurun, işletme sahibinin WhatsApp numarasına hazır mesaj olarak iletilsin.</p>
+            </div>
+
+            <form id="modal-reservation-form" class="space-y-4" onsubmit="handleWhatsAppReservation(event, 'modal')">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-1.5">Kişi Sayısı</label>
+                        <select name="guests" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic">
+                            <option value="2 Kişi">2 Kişi</option>
+                            <option value="3 Kişi">3 Kişi</option>
+                            <option value="4 Kişi" selected>4 Kişi</option>
+                            <option value="5-6 Kişi">5 - 6 Kişi</option>
+                            <option value="7+ Kişi">7+ Kişi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-1.5">Tarih</label>
+                        <input type="date" name="date" required class="reservation-date w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1.5">Zaman Dilimi</label>
+                    <select name="timeSlot" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic">
+                        <option value="Sabah Kahvaltısı (09:00 - 12:30)">Sabah Kahvaltısı (09:00 - 12:30)</option>
+                        <option value="Öğle Yemeği & Kahve (13:00 - 17:30)">Öğle Yemeği & Kahve (13:00 - 17:30)</option>
+                        <option value="Akşam Yemeği (18:30 - 21:30)" selected>Akşam Yemeği (18:30 - 21:30)</option>
+                        <option value="Gece Kahve & Tatlı (21:30 - 00:30)">Gece Kahve & Tatlı (21:30 - 00:30)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-1.5">Ad Soyad</label>
+                        <input type="text" name="fullName" required placeholder="Adınız Soyadınız" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-1.5">Alan Tercihi</label>
+                        <select name="area" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic">
+                            <option value="Açık Bahçe Bölümü">Açık Bahçe Bölümü</option>
+                            <option value="Kapalı İç Mekan">Kapalı İç Mekan</option>
+                            <option value="Fark Etmez">Fark Etmez</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1.5">Masa Tercihi / Etkinlik Notu (İsteğe Bağlı)</label>
+                    <input type="text" id="modal-note-input" name="note" placeholder="Örn: Bahçe bölümü, doğum günü, sıra gecesi..." class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-botanic">
+                </div>
+
+                <button type="submit" class="w-full mt-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold py-3.5 rounded-2xl shadow-sm transition-all duration-300 flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>WhatsApp ile Bildirim Gönder</span>
+                </button>
+            </form>
+
+            <!-- Modal WhatsApp Yönlendirme Ekranı -->
+            <div id="modal-success" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-[#25D366]/15 text-[#1EBE5D] flex items-center justify-center mx-auto">
+                    <i data-lucide="message-circle" class="w-9 h-9"></i>
+                </div>
+                <h4 class="font-serif text-2xl font-bold text-charcoal">WhatsApp Açılıyor...</h4>
+                <p id="modal-success-detail" class="text-sm text-mutedText leading-relaxed"></p>
+                <div class="pt-2 space-y-2">
+                    <a id="modal-wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold py-3 rounded-xl transition-colors inline-flex items-center justify-center gap-2">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>WhatsApp'ta Mesajı Gönder</span>
+                    </a>
+                    <button onclick="closeModal(); resetForm('modal');" class="w-full bg-ivoryDark text-charcoal font-semibold py-2.5 rounded-xl hover:bg-stone-200 transition-colors text-sm">
+                        Kapat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: Menü, Google Yorum Kartları, Modal, Güvenli İkonlar ve WhatsApp Rezervasyon -->
+    <script>
+        // İşletme Sahibinin WhatsApp Numarası (Başında 90 olacak şekilde 12 hane - buradan kolayca güncellenebilir)
+        const BUSINESS_WHATSAPP_NUMBER = '905531304548'
+
+        // Kasaba Garden Google Haritalar Yorum Linki
+        const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJK425l3P1JxURqVRhPlLVrlw';
+
+        // 1. Güvenli İkon Başlatıcı (Harici Lucide CDN yüklenemezse dahili SVG yedekleri kullanılır)
+        const fallbackIcons = {
+            leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+            menu: '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+            sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
+            utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+            coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>',
+            trees: '<path d="M10 10v.2A3 3 0 0 1 8.9 16v0H5v0h0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+            'chef-hat': '<path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/>',
+            'party-popper': '<path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/>',
+            'qr-code': '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/>',
+            star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+            'map-pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+            clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+            navigation: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+            'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+            'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+            'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+            x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+        };
+
+        function initIcons() {
+            try {
+                if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+                    lucide.createIcons();
+                    return;
+                }
+            } catch (e) {
+                // Yedek SVG mekanizmasına geç
+            }
+            document.querySelectorAll('i[data-lucide]').forEach((el) => {
+                const name = el.getAttribute('data-lucide');
+                const path = fallbackIcons[name] || fallbackIcons.leaf;
+                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                svg.setAttribute('fill', el.classList.contains('fill-current') ? 'currentColor' : 'none');
+                svg.setAttribute('stroke', 'currentColor');
+                svg.setAttribute('stroke-width', '2');
+                svg.setAttribute('stroke-linecap', 'round');
+                svg.setAttribute('stroke-linejoin', 'round');
+                svg.setAttribute('class', el.getAttribute('class') || 'w-5 h-5');
+                svg.innerHTML = path;
+                el.replaceWith(svg);
+            });
+        }
+
+        // Güvenli HTML kaçış fonksiyonu
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // 2. Şeffaf Menü Verileri (Sabit fiyat olmadan, mevsimsel içerikler)
+        const menuItems = [
+            {
+                id: 1,
+                category: 'kahvalti',
+                categoryLabel: 'Kahvaltı & Başlangıç',
+                name: 'Kasaba Serpme Bahçe Kahvaltısı',
+                desc: 'Yöresel peynir çeşitleri, ev yapımı reçeller, sıcak pişi, menemen, taze yeşillikler ve sınırsız demleme çay.',
+                badge: 'En Çok Tercih Edilen',
+                priceNote: 'Masa QR / Güncel Liste',
+                img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 2,
+                category: 'kahvalti',
+                categoryLabel: 'Kahvaltı & Başlangıç',
+                name: 'Avokadolu & Poşe Yumurtalı Ekşi Maya',
+                desc: 'Kızarmış ekşi maya ekmek üzerinde ezilmiş avokado, taze poşe yumurta ve bahçe yeşillikleri.',
+                badge: 'Hafif & Taze',
+                priceNote: 'Güncel Fiyat İçin Sorunuz',
+                img: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 3,
+                category: 'anayemek',
+                categoryLabel: 'Ana Yemekler',
+                name: 'Bahçe Usulü Izgara Tavuk & Sebze',
+                desc: 'Taze kekikle marine edilmiş ızgara tavuk göğsü, fırınlanmış baharatlı patates ve mevsim sebzeleri.',
+                badge: 'Şefin Önerisi',
+                priceNote: 'Masa QR / Güncel Liste',
+                img: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 4,
+                category: 'anayemek',
+                categoryLabel: 'Ana Yemekler',
+                name: 'Kremalı Mantarlı Fettuccine',
+                desc: 'Al dente fettuccine makarna, taze kültür mantarı, parmesan peyniri ve aromatik krema sosu.',
+                badge: 'Sıcak Servis',
+                priceNote: 'Masa QR / Güncel Liste',
+                img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 5,
+                category: 'kahve',
+                categoryLabel: 'Sıcak & Soğuk Kahveler',
+                name: 'Iced Caramel & Vanilla Latte',
+                desc: 'Taze çekilmiş espresso, soğuk süt ve doğal vanilya/karamel aromasıyla Mersin sıcağına ferahlatıcı mola.',
+                badge: 'Soğuk Favori',
+                priceNote: 'Masa QR / Güncel Liste',
+                img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 6,
+                category: 'kahve',
+                categoryLabel: 'Sıcak & Soğuk Kahveler',
+                name: 'Közde Türk Kahvesi & Sıcak Espresso Seçkisi',
+                desc: 'Geleneksel közde Türk kahvesinden yumuşak içimli Flat White ve Cappuccino çeşitlerine kadar taze demlemeler.',
+                badge: 'Sıcak Klasik',
+                priceNote: 'Güncel Fiyat İçin Sorunuz',
+                img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 7,
+                category: 'tatli',
+                categoryLabel: 'Tatlılar',
+                name: 'San Sebastian Cheesecake',
+                desc: 'Günlük fırından çıkan akışkan kıvamlı cheesecake, yanında sıcak Belçika çikolatası sosu ile.',
+                badge: 'Günlük Taze',
+                priceNote: 'Masa QR / Güncel Liste',
+                img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 8,
+                category: 'tatli',
+                categoryLabel: 'Tatlılar',
+                name: 'Taze Meyveli Magnolia',
+                desc: 'İpeksi vanilyalı muhallebi, taze çilek ve muz dilimleriyle hafif ve ferahlatıcı sütlü tatlı.',
+                badge: 'Hafif Tatlı',
+                priceNote: 'Güncel Fiyat İçin Sorunuz',
+                img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        function renderMenu(category = 'all') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-3xl overflow-hidden shadow-card border border-stone-200/70 flex flex-col fade-up group hover:shadow-soft transition-all">
+                    <div class="relative h-48 overflow-hidden bg-ivoryDark">
+                        <img
+                            src="${item.img}"
+                            alt="${escapeHTML(item.name)}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null;this.src='https://placehold.co/700x480/2E5A44/FAF9F6?text=Kasaba+Garden';"
+                        >
+                        <span class="absolute top-3.5 left-3.5 bg-ivory/95 backdrop-blur-sm text-botanic text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                            ${escapeHTML(item.badge)}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">${escapeHTML(item.categoryLabel)}</span>
+                            <h3 class="font-serif text-lg font-bold text-charcoal mt-1">${escapeHTML(item.name)}</h3>
+                            <p class="text-mutedText text-sm mt-2 leading-relaxed">${escapeHTML(item.desc)}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-botanic bg-botanic/10 px-3 py-1 rounded-full">
+                                ${escapeHTML(item.priceNote)}
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            initIcons();
+        }
+
+        function filterMenu(category) {
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                const isActive = btn.getAttribute('data-category') === category;
+                if (isActive) {
+                    btn.className = 'menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-botanic text-white shadow-sm';
+                } else {
+                    btn.className = 'menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal border border-stone-200 hover:border-botanic';
+                }
+            });
+            renderMenu(category);
+        }
+
+        // 3. Yüksek Puanlı Google Misafir Yorumları (Görseldeki Akıcı Kayan Kart Tasarımı)
+        const googleReviews = [
+            {
+                name: 'Elif Demir',
+                rating: 5,
+                tag: 'Doğum Günü Kutlaması',
+                date: '2 hafta önce',
+                text: 'Arkadaşımızın doğum günü için bahçe bölümünde yer ayırttık. Ortam çok ferah, personel inanılmaz ilgiliydi. Sıcak & soğuk kahveleri ve tatlıları harikaydı!'
+            },
+            {
+                name: 'Murat Karahan',
+                rating: 5,
+                tag: 'Sıra Gecesi',
+                date: '3 hafta önce',
+                text: 'Sıra gecesi etkinliğine ailece katıldık. Hem müzikler hem de bahçenin samimi havası bizi çok mutlu etti. Yenişehir’de böyle nezih bir mekan olması büyük şans.'
+            },
+            {
+                name: 'Zeynep Aksoy',
+                rating: 5,
+                tag: 'Sanat & Atölye',
+                date: '1 ay önce',
+                text: 'Hafta sonu düzenlenen resim atölyesine geldim. Kahvemi yudumlarken doğayla iç içe resim yapmak harika bir deneyimdi. Herkese tavsiye ederim.'
+            },
+            {
+                name: 'Burak Yılmaz',
+                rating: 5,
+                tag: 'Kahvaltı',
+                date: '1 ay önce',
+                text: 'Pazar sabahı serpme kahvaltı için geldik. Ürünler çok taze, bahçe gölgelikli ve ferah. Mersin sıcağında nefes alınacak en güzel yerlerden biri.'
+            },
+            {
+                name: 'Selin Kaya',
+                rating: 5,
+                tag: 'Kahve & Tatlı',
+                date: '2 ay önce',
+                text: 'San Sebastian cheesecake ve soğuk kahveleri gerçekten çok başarılı. Akşam ışıklandırmasıyla bahçenin ambiyansı çok huzurlu oluyor.'
+            }
+        ];
+
+        function buildReviewCardsHTML(list) {
+            const doubled = [...list, ...list];
+            return doubled.map(rev => {
+                const starsHtml = Array.from({ length: 5 }, (_, i) => {
+                    const filled = i < rev.rating ? 'text-amber-500 fill-current' : 'text-stone-300';
+                    return `<i data-lucide="star" class="w-3.5 h-3.5 ${filled}"></i>`;
+                }).join('');
+
+                return `
+                    <a href="${GOOGLE_REVIEW_URL}" target="_blank" rel="noopener noreferrer"
+                       class="w-[300px] sm:w-[340px] shrink-0 bg-white rounded-3xl p-5 shadow-card border border-stone-200/70 flex flex-col justify-between hover:border-botanic/40 hover:-translate-y-0.5 transition-all group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-0.5">${starsHtml}</div>
+                                <span class="text-[11px] font-semibold text-botanic bg-botanic/10 px-2.5 py-0.5 rounded-full">
+                                    ${escapeHTML(rev.tag)}
+                                </span>
+                            </div>
+                            <p class="text-sm text-charcoal/90 leading-relaxed line-clamp-3">"${escapeHTML(rev.text)}"</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
+                            <span class="font-bold text-charcoal group-hover:text-botanic transition-colors">${escapeHTML(rev.name)}</span>
+                            <span class="text-mutedText">${escapeHTML(rev.date)}</span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function renderAllReviewTracks() {
+            const html = buildReviewCardsHTML(googleReviews);
+            const topTrack = document.getElementById('featured-reviews-track');
+            const bottomTrack = document.getElementById('bottom-reviews-track');
+
+            if (topTrack) topTrack.innerHTML = html;
+            if (bottomTrack) bottomTrack.innerHTML = html;
+
+            initIcons();
+        }
+
+        // 4. Mobil Menü Kontrolleri
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // 5. WhatsApp Rezervasyon Modal Kontrolleri
+        function openModal(presetNote = '') {
+            const modal = document.getElementById('reservation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            resetForm('modal');
+            if (presetNote) {
+                document.getElementById('modal-note-input').value = presetNote;
+            }
+            initIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('reservation-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Modal dışına tıklanınca kapat
+        document.getElementById('reservation-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'reservation-modal') {
+                closeModal();
+            }
+        });
+
+        // 6. WhatsApp Rezervasyon Yönlendirme İşlemi (Site içi kayıt tutmaz, direkt WhatsApp'a iletir)
+        function handleWhatsAppReservation(event, source) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            const fullName = formData.get('fullName').trim();
+            const guests = formData.get('guests');
+            const date = formData.get('date');
+            const timeSlot = formData.get('timeSlot');
+            const area = formData.get('area') || 'Belirtilmedi';
+            const note = formData.get('note') ? formData.get('note').trim() : '';
+
+            // Tarihi Türkçe okunabilir formata çevir
+            let formattedDate = date;
+            try {
+                const parts = date.split('-');
+                const parsedDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                formattedDate = parsedDate.toLocaleDateString('tr-TR', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            } catch (e) {
+                formattedDate = date;
+            }
+
+            // İşletme sahibine gidecek düzenli WhatsApp mesaj metni
+            const messageLines = [
+                'Merhaba *Kasaba Garden*, web siteniz üzerinden masa rezervasyonu oluşturmak istiyorum:',
+                '',
+                `👤 *Ad Soyad:* ${fullName}`,
+                `📅 *Tarih:* ${formattedDate}`,
+                `⏰ *Zaman Dilimi:* ${timeSlot}`,
+                `👥 *Kişi Sayısı:* ${guests}`,
+                `🌿 *Alan Tercihi:* ${area}`
+            ];
+
+            if (note) {
+                messageLines.push(`📝 *Özel Not:* ${note}`);
+            }
+
+            messageLines.push('', 'Müsaitlik durumunu teyit edebilir misiniz? Teşekkürler.');
+
+            const encodedMessage = encodeURIComponent(messageLines.join('\n'));
+            const whatsappUrl = `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+            // WhatsApp'ı yeni sekmede aç
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+            const infoText = `Sayın <strong>${escapeHTML(fullName)}</strong>, rezervasyon bilgileriniz hazırlandı ve işletme yöneticisinin WhatsApp hattına yönlendirildiniz. Açılan ekranda <strong>"Gönder"</strong> butonuna basarak talebinizi iletebilirsiniz.`;
+
+            if (source === 'inline') {
+                document.getElementById('inline-reservation-form').classList.add('hidden');
+                document.getElementById('inline-success-detail').innerHTML = infoText;
+                document.getElementById('inline-wa-direct-link').href = whatsappUrl;
+                document.getElementById('inline-success').classList.remove('hidden');
+            } else {
+                document.getElementById('modal-reservation-form').classList.add('hidden');
+                document.getElementById('modal-success-detail').innerHTML = infoText;
+                document.getElementById('modal-wa-direct-link').href = whatsappUrl;
+                document.getElementById('modal-success').classList.remove('hidden');
+            }
+
+            initIcons();
+        }
+
+        function resetForm(source) {
+            if (source === 'inline') {
+                document.getElementById('inline-reservation-form').classList.remove('hidden');
+                document.getElementById('inline-success').classList.add('hidden');
+            } else {
+                document.getElementById('modal-reservation-form').classList.remove('hidden');
+                document.getElementById('modal-success').classList.add('hidden');
+            }
+        }
+
+        // 7. Sayfa Yüklendiğinde Başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            // Güncel yılı footer'a yaz
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Tüm tarih alanlarına bugünün tarihini minimum ve varsayılan değer olarak ata
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('.reservation-date').forEach(input => {
+                input.min = todayStr;
+                input.value = todayStr;
+            });
+
+            // İletişim kartındaki WhatsApp butonunu merkezi numaraya bağla
+            const directBtn = document.getElementById('direct-wa-contact-btn');
+            if (directBtn) {
+                directBtn.href = `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodeURIComponent('Merhaba Kasaba Garden, bilgi almak istiyorum.')}`;
+            }
+
+            // Menü, Google yorum şeritleri ve ikonları yükle
+            renderMenu('all');
+            renderAllReviewTracks();
+            initIcons();
+        });
+    </script>
+</body>
+</html>
